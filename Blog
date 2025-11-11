@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Recycled Dream — O Sonho Reciclável</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --muted:#f6f7f9;
+      --text:#1f2937;
+      --accent:#0f3860; /* azul petróleo */
+      --accent-2:#19a39a; /* turquesa */
+      --card-shadow: 0 6px 18px rgba(31,41,55,0.07);
+      --radius:14px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins, Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--text);background:var(--muted)}
+    a{color:var(--accent);text-decoration:none}
+
+    /* Top nav */
+    .topbar{position:fixed;left:0;right:0;top:0;z-index:60;background:rgba(255,255,255,0.95);backdrop-filter: blur(4px);box-shadow:0 2px 8px rgba(15,56,96,0.04)}
+    .container{max-width:var(--max-width);margin:0 auto;padding:20px}
+    .nav{display:flex;gap:20px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{height:46px;border-radius:8px;object-fit:cover}
+    .brand h1{font-size:18px;margin:0;font-weight:700;color:var(--accent)}
+    .menu{display:flex;gap:14px;align-items:center}
+    .menu a{padding:8px 12px;border-radius:10px;font-weight:600}
+    .menu a.cta{background:var(--accent);color:white}
+
+    /* Hero */
+    .hero{padding:120px 20px 40px}
+    .hero-inner{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;max-width:var(--max-width);margin:0 auto}
+    .hero-card{background:white;border-radius:var(--radius);box-shadow:var(--card-shadow);padding:22px}
+    .hero-card img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+    .hero-card h2{margin:14px 0 6px;font-size:22px;color:var(--accent)}
+    .hero-card p{margin:0;color:#475569}
+
+    .sidebar{background:white;border-radius:var(--radius);box-shadow:var(--card-shadow);padding:18px}
+    .ods{display:flex;gap:12px;align-items:center}
+    .ods img{width:64px;height:64px}
+    .sidebar h3{margin:8px 0 10px;color:var(--accent)}
+    .small-list{list-style:none;padding:0;margin:0}
+    .small-list li{font-size:14px;padding:6px 0;border-bottom:1px solid #eef2f7}
+
+    /* Sections */
+    section{max-width:var(--max-width);margin:28px auto;padding:0 20px}
+    .section-title{display:flex;align-items:end;gap:12px}
+    .section-title h3{margin:0;color:var(--accent);font-size:20px}
+    .section-sub{color:#64748b;margin-left:6px}
+
+    /* Stories (blog) */
+    .stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+    .post{background:white;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;flex-direction:column}
+    .post img{width:100%;height:180px;object-fit:cover}
+    .post-body{padding:14px;flex:1;display:flex;flex-direction:column}
+    .post-title{font-weight:700;color:var(--accent);margin-bottom:6px}
+    .post-excerpt{flex:1;color:#475569;font-size:14px}
+    .post-meta{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .author-pic{width:36px;height:36px;border-radius:50%;object-fit:cover}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+    .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer}
+
+    /* Contact */
+    .contact-card{background:white;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:8px}
+    .contact-list{display:flex;flex-direction:column;gap:12px}
+    .contact-item{display:flex;gap:12px;align-items:center}
+    .contact-item img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+
+    /* Footer */
+    footer{max-width:var(--max-width);margin:36px auto 60px;padding:0 20px;color:#64748b}
+    .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+    /* Modal (gallery) */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;display:none}
+    .modal .img-wrap{max-width:1100px;width:100%;max-height:85vh}
+    .modal img{width:100%;height:auto;border-radius:10px;display:block}
+
+    /* Responsive */
+    @media(max-width:1000px){
+      .hero-inner{grid-template-columns:1fr 320px}
+      .stories-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:700px){
+      .topbar .container{padding:12px}
+      .hero{padding-top:110px}
+      .hero-inner{grid-template-columns:1fr;gap:12px}
+      .sidebar{order:2}
+      .stories-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .menu{display:none}
+    }
+
+    /* small helpers */
+    .muted{color:#64748b}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent-2);color:white;font-weight:600}
+
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="container nav">
+      <div class="brand">
+        <!-- Troque banner-thumb.jpg pela imagem do banner reduzida se quiser -->
+        <img src="banner-thumb.jpg" alt="The Recycled Dream">
+        <h1>The Recycled Dream</h1>
+      </div>
+      <nav class="menu" role="navigation">
+        <a href="#sobre">Sobre</a>
+        <a href="#historias">Histórias</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato" class="cta">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-card">
+          <img src="hero.jpg" alt="Trabalhador de reciclagem" id="hero-img">
+          <h2>The Recycled Dream — O Sonho Reciclável</h2>
+          <p>Projeto que documenta as histórias de trabalhadores de reciclagem, seus desafios, soluções e o papel da economia circular para um futuro mais justo e sustentável.</p>
+          <p class="muted" style="margin-top:12px">ODS 12 — Consumo e Produção Responsáveis</p>
+        </div>
+
+        <aside class="sidebar">
+          <div class="ods">
+            <img src="sdg12.png" alt="ODS 12">
+            <div>
+              <h3>ODS 12</h3>
+              <p class="muted" style="margin:0;font-size:14px">Consumo e Produção Responsáveis</p>
+            </div>
+          </div>
+          <hr style="margin:12px 0;border:none;border-top:1px solid #eef2f7">
+          <h3>Equipe</h3>
+          <ul class="small-list">
+            <li>Daniel Gomes — danielgomesdias1@hotmail.com</li>
+            <li>Maria Eduarda Zorzi — dudazorizmartins@hotmail.com</li>
+            <li>Mohamad Imad — moeifouani@gmail.com</li>
+            <li>Paulo Ricardo — godoi180@gmail.com</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="section-title">
+        <h3>Sobre</h3>
+        <div class="section-sub">O propósito do projeto</div>
+      </div>
+      <div style="margin-top:12px;display:grid;grid-template-columns:1fr 320px;gap:18px">
+        <div class="hero-card" style="padding:18px">
+          <h4>O que é</h4>
+          <p class="muted">"The Recycled Dream" documenta vidas, rotina e a importância social e econômica do trabalho com recicláveis. Buscamos dar visibilidade a essas pessoas e propor soluções práticas para integrá-las em cadeias mais justas.</p>
+
+          <h4 style="margin-top:12px">Próximos passos</h4>
+          <p class="muted">Continuar a coleta de histórias, construir uma galeria interativa e criar workshops que incentivem práticas sustentáveis e oportunidades de renda.</p>
+        </div>
+        <div>
+          <div class="hero-card" style="padding:14px">
+            <h4>Desafios</h4>
+            <p class="muted" style="font-size:14px">Dificuldade de visibilidade, rotina de trabalho fora de horários formais e acesso limitado a infraestrutura.</p>
+            <h4 style="margin-top:12px">Soluções</h4>
+            <p class="muted" style="font-size:14px">Mapear pontos de coleta, criar roteiros de entrevistas e formar parcerias com empresas locais para reaproveitamento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIAS (Blog) -->
+    <section id="historias">
+      <div class="section-title">
+        <h3>Histórias</h3>
+        <div class="section-sub">Relatos e perfis</div>
+      </div>
+
+      <div class="stories-grid" style="margin-top:18px">
+        <!-- Modelo de post: substitua as imagens e textos conforme necessário -->
+        <article class="post">
+          <img src="post1.jpg" alt="Perfil 1">
+          <div class="post-body">
+            <div class="post-title">Daniel — O catador de histórias</div>
+            <div class="post-excerpt">Daniel trabalha há anos coletando materiais recicláveis. Nesta história, ele conta como começou e o que mudou em sua vida com a reciclagem.</div>
+            <div class="post-meta">
+              <img src="author1.jpg" alt="Daniel" class="author-pic">
+              <div style="font-size:13px;color:#64748b">Leia mais →</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="post">
+          <img src="post2.jpg" alt="Perfil 2">
+          <div class="post-body">
+            <div class="post-title">Maria — Resiliência e futuro</div>
+            <div class="post-excerpt">Maria fala sobre a importância da comunidade, das redes de apoio e das oportunidades que a economia circular pode gerar.</div>
+            <div class="post-meta">
+              <img src="author2.jpg" alt="Maria" class="author-pic">
+              <div style="font-size:13px;color:#64748b">Leia mais →</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="post">
+          <img src="post3.jpg" alt="Perfil 3">
+          <div class="post-body">
+            <div class="post-title">Paulo — Inovação no carrinho</div>
+            <div class="post-excerpt">Paulo transformou seu carrinho em uma pequena estação de trabalho. Veja como criatividade e economia andam juntas.</div>
+            <div class="post-meta">
+              <img src="author3.jpg" alt="Paulo" class="author-pic">
+              <div style="font-size:13px;color:#64748b">Leia mais →</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:18px;text-align:center">
+        <a class="btn" href="#">Ver mais histórias</a>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+      <div class="section-title">
+        <h3>Galeria</h3>
+        <div class="section-sub">Fotos, retratos e processos</div>
+      </div>
+      <div class="gallery-grid">
+        <img src="g1.jpg" alt="Galeria 1" data-full="g1-large.jpg">
+        <img src="g2.jpg" alt="Galeria 2" data-full="g2-large.jpg">
+        <img src="g3.jpg" alt="Galeria 3" data-full="g3-large.jpg">
+        <img src="g4.jpg" alt="Galeria 4" data-full="g4-large.jpg">
+        <img src="g5.jpg" alt="Galeria 5" data-full="g5-large.jpg">
+        <img src="g6.jpg" alt="Galeria 6" data-full="g6-large.jpg">
+        <img src="g7.jpg" alt="Galeria 7" data-full="g7-large.jpg">
+        <img src="g8.jpg" alt="Galeria 8" data-full="g8-large.jpg">
+      </div>
+
+      <div style="margin-top:12px;color:#64748b;font-size:14px">Dica: clique nas imagens para ampliar.</div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" style="margin-bottom:10px">
+      <div class="section-title">
+        <h3>Contato</h3>
+        <div class="section-sub">Fale com a equipe</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div>
+          <div class="contact-card">
+            <h4>Entre em contato com a equipe</h4>
+            <p class="muted">Envie um e-mail para qualquer membro da equipe, ou preencha o formulário (modelo abaixo) e entraremos em contato.</p>
+            <div style="margin-top:8px">
+              <form id="contact-form">
+                <label style="font-size:13px">Seu nome</label>
+                <input name="name" type="text" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2;margin-top:6px">
+                <label style="font-size:13px;margin-top:8px">Seu e-mail</label>
+                <input name="email" type="email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2;margin-top:6px">
+                <label style="font-size:13px;margin-top:8px">Mensagem</label>
+                <textarea name="message" rows="4" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2;margin-top:6px"></textarea>
+                <div style="margin-top:10px;display:flex;justify-content:flex-end">
+                  <button class="btn" type="submit">Enviar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="contact-card">
+            <h4>Emails dos integrantes</h4>
+            <div class="contact-list">
+              <div class="contact-item"><img src="author1.jpg" alt="Daniel"><div><strong>Daniel Gomes</strong><div class="muted">danielgomesdias1@hotmail.com</div></div></div>
+              <div class="contact-item"><img src="author2.jpg" alt="Maria"><div><strong>Maria Eduarda</strong><div class="muted">dudazorizmartins@hotmail.com</div></div></div>
+              <div class="contact-item"><img src="author3.jpg" alt="Mohamad"><div><strong>Mohamad Imad</strong><div class="muted">moeifouani@gmail.com</div></div></div>
+              <div class="contact-item"><img src="author4.jpg" alt="Paulo"><div><strong>Paulo Ricardo</strong><div class="muted">godoi180@gmail.com</div></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong>The Recycled Dream</strong>
+          <div class="muted">Projeto acadêmico — UDC / Harvard HealthLab Accelerator Brazil</div>
+        </div>
+        <div class="muted">©️ <span id="year"></span> — Todos os direitos reservados</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal para ampliar imagens -->
+  <div class="modal" id="modal">
+    <div class="img-wrap"><img src="" alt="Ampliada" id="modal-img"></div>
+  </div>
+
+  <script>
+    // Inserir ano no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu de navegação - lida com âncoras e comportamento sticky (já fixo via CSS)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        // se for link do menu, rola suavemente
+        if(this.getAttribute('href') !== '#'){
+          e.preventDefault();
+          const el = document.querySelector(this.getAttribute('href'));
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+
+    // Modal gallery
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    document.querySelectorAll('.gallery-grid img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        const full = img.dataset.full || img.src;
+        modalImg.src = full;
+        modal.style.display = 'flex';
+      })
+    })
+    modal.addEventListener('click', ()=> modal.style.display = 'none');
+
+    // Simulação de envio de formulário
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      // Aqui você pode integrar um backend ou serviço de email (ex: Formspree, Netlify Forms)
+      alert('Mensagem enviada! (simulação) — Nome: ' + data.get('name'));
+      form.reset();
+    })
+
+  </script>
+</body>
+</html>
